@@ -31,7 +31,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!--
-  SITE DE VENDAS — Processo Vivo — site v1.4.9 (14/11/2026) — versão para produção
+  SITE DE VENDAS — Processo Vivo — site v1.4.10 (30/11/2026) — versão para produção
+  v1.4.10: menos movimento, mais acabamento (regras de animação do Emil Kowalski): sem "aparecer ao rolar" nas seções, sem paralaxe no texto do topo, números sem contagem, ponto do selo pulsa uma vez, botões e cartões sem "levantar" no mouse (só cor e um leve afundar ao clicar), vitrine e seletor mais rápidos, menos movimento sem cortes secos; CSS sem uso removido
   v1.4.9: favicon refeito a partir do símbolo do logo (favicon.ico 16/32/48, PNGs 16/32, apple-touch-icon sem cantos transparentes, ícones 192/512 e site.webmanifest), com ?v=2 para o navegador trocar o ícone guardado; termos e privacidade usam os mesmos ícones
   v1.4.8: o vídeo do topo toca uma vez (4,4 s) e para no último quadro, sem loop; img/heroi-papeis-fim.webp é o quadro parado para quem pede menos movimento
   v1.4.7: o fundo do herói passa a ser o vídeo em loop (img/heroi-papeis.mp4, 360 KB, sem áudio, só a cena dos papéis); a imagem fica como capa e para quem pede menos movimento ou economia de dados
@@ -102,12 +103,12 @@ p{margin:0}
 .icone{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- Botões ---------- */
-.botao{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid transparent;font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform .18s var(--ease-saida),box-shadow .18s var(--ease-saida),background-color .18s}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid transparent;font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform .16s var(--ease-saida),background-color .15s ease,border-color .15s ease}
 .botao-primario{background:var(--azul);color:var(--sobre-azul);box-shadow:0 8px 22px -10px var(--azul)}
-.botao-primario:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px var(--azul)}
+.botao-primario:hover{background:var(--azul-2)}
 .botao-secundario{background:transparent;color:var(--tinta);border-color:var(--linha-forte)}
-.botao-secundario:hover{border-color:var(--tinta);transform:translateY(-2px)}
-.botao:active{transform:translateY(0) scale(.98)}
+.botao-secundario:hover{border-color:var(--tinta)}
+.botao:active{transform:scale(.97)}
 .botao-pequeno{min-height:44px;padding:8px 18px;font-size:15px}
 
 /* ---------- Cabeçalho ---------- */
@@ -141,7 +142,7 @@ p{margin:0}
 .heroi .envolve{position:relative;display:grid;grid-template-columns:minmax(0,760px);gap:48px;align-items:center}
 .selo{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border:1px solid var(--linha);border-radius:999px;background:var(--superficie);font-size:14px;font-weight:600;color:var(--tinta-suave)}
 .pulso{position:relative;width:10px;height:10px;border-radius:50%;background:var(--vivo)}
-.pulso::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--vivo);animation:pulsar 2s var(--ease-saida) infinite}
+.pulso::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--vivo);animation:pulsar 1.6s var(--ease-saida) .6s both}
 @keyframes pulsar{from{transform:scale(1);opacity:.6}to{transform:scale(2.8);opacity:0}}
 .heroi h1{margin-top:22px;font-size:clamp(38px,5.6vw,66px);letter-spacing:-.035em}
 .heroi h1 .linha-2{display:block;color:var(--azul)}
@@ -163,7 +164,7 @@ p{margin:0}
 .alternador{display:inline-grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:999px;background:var(--fundo-2);position:relative;flex:none}
 .alternador button{white-space:nowrap;position:relative;z-index:1;min-height:30px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--tinta-suave);font-family:inherit;font-weight:700;font-size:12px;line-height:1;cursor:pointer;transition:color .2s}
 .alternador button[aria-pressed="true"]{color:var(--tinta)}
-.alternador .trilho{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--superficie);box-shadow:var(--sombra);transition:transform .45s var(--ease-mov)}
+.alternador .trilho{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--superficie);box-shadow:var(--sombra);transition:transform .25s var(--ease-mov)}
 .alternador[data-lado="vivo"] .trilho{transform:translateX(100%)}
 .pecas{list-style:none;margin:0;padding:0;display:grid;gap:6px;min-height:152px;align-content:start}
 .peca{display:flex;align-items:center;gap:10px;padding:7px 9px;border:1px solid var(--linha);border-radius:10px;background:var(--superficie)}
@@ -175,34 +176,13 @@ p{margin:0}
 .etiqueta{flex:none;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--fundo-2);color:var(--tinta-suave)}
 .peca.parte .peca-icone{background:var(--vivo-claro);color:var(--vivo)}
 .peca.parte .etiqueta{background:var(--vivo-claro);color:var(--tinta)}
-.peca.nova{animation:entrar .5s var(--ease-saida) both;animation-delay:calc(var(--i,0) * 70ms)}
+.peca.nova{animation:entrar .3s var(--ease-saida) both;animation-delay:calc(var(--i,0) * 40ms)}
 @keyframes entrar{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .vitrine-rodape{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:9px 4px 2px;border-top:1px dashed var(--linha);font-size:12px;color:var(--tinta-suave)}
 .vitrine-rodape strong{color:var(--tinta);font-size:18px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-/* Mini telas flutuantes */
-.mini{position:absolute;z-index:2;background:var(--superficie-vidro);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--linha);border-radius:14px;box-shadow:var(--sombra);padding:10px 12px;font-size:12px}
-.mini-titulo{display:flex;align-items:center;gap:6px;font-weight:700;font-size:11.5px;color:var(--tinta-suave);margin-bottom:6px}
-.mini-titulo .icone{width:14px;height:14px;color:var(--azul)}
-.mini-atual{left:-26px;bottom:6px;width:214px}
-.mini-atual ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
-.mini-atual li{display:flex;align-items:center;gap:8px}
-.caixa{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--linha-forte);flex:none;display:grid;place-items:center}
-.caixa.marcada{background:var(--azul);border-color:var(--azul);color:var(--sobre-azul)}
-.caixa.marcada .icone{width:10px;height:10px;stroke-width:3.5}
-.mini-atual b{font-weight:700;font-size:12px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini-atual em{font-style:normal;color:var(--tinta-suave);font-size:11px;white-space:nowrap}
-.mini-cal{left:-30px;top:-4px;width:200px}
-.mini-cal b{display:block;font-size:12.5px}
-.mini-cal span{color:var(--tinta-suave);font-size:11.5px}
-.mini-ia{right:-16px;bottom:14px;width:172px}
-.mini-ia p{font-size:11.5px;line-height:1.4;color:var(--tinta-suave)}
-.js .mini{opacity:0;transform:translateY(10px) scale(.97);transition:opacity .6s var(--ease-saida),transform .6s var(--ease-saida)}
-.js .palco.pronto .mini{opacity:1;transform:none}
-.js .palco.pronto .mini-cal{transition-delay:.15s}.js .palco.pronto .mini-atual{transition-delay:.35s}.js .palco.pronto .mini-ia{transition-delay:.55s}
 .vitrine-nota{position:absolute;left:0;right:0;bottom:-24px;font-size:11.5px;color:var(--tinta-suave);text-align:center}
 @media (max-width:980px){.heroi .envolve{grid-template-columns:1fr;gap:28px}.heroi{padding:48px 0 72px}.palco{margin:0 auto}}
-@media (max-width:1120px) and (min-width:981px){.mini-atual{left:-8px}.mini-cal{left:-10px}}
-@media (max-width:520px){.palco{max-width:100%}.mini-atual{left:-2px;bottom:4px;width:200px}.mini-cal{left:-2px;top:-4px;width:186px}.mini-ia{display:none}.etiqueta{display:none}}
+@media (max-width:520px){.palco{max-width:100%}.etiqueta{display:none}}
 
 /* ---------- Seções ---------- */
 .secao{padding:96px 0}
@@ -218,16 +198,6 @@ p{margin:0}
 .problema-texto p{font-size:20px;line-height:1.65;color:var(--tinta-suave);max-width:30em}
 .problema-texto p+p{margin-top:18px}
 .problema-texto strong{color:var(--tinta)}
-.comparativo{display:grid;gap:14px}
-.barra{padding:20px 22px;border-radius:var(--r-m);background:var(--superficie);border:1px solid var(--linha)}
-.barra-topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700}
-.barra-topo span:last-child{font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.barra-trilho{margin-top:12px;height:12px;border-radius:999px;background:var(--fundo-2);overflow:hidden}
-.barra-cheia{height:100%;width:100%;border-radius:inherit;background:var(--linha-forte);transform-origin:left;transform:scaleX(var(--p,1));transition:transform 1.3s var(--ease-saida)}
-.barra.vivo .barra-cheia{background:linear-gradient(90deg,var(--azul),var(--azul-2))}
-.barra-nota{margin-top:10px;font-size:14px;color:var(--tinta-suave)}
-.js .barra-cheia{transform:scaleX(0)}
-.js .comparativo.visivel .barra-cheia{transform:scaleX(var(--p,1))}
 @media (max-width:860px){.problema{grid-template-columns:1fr;gap:36px}}
 
 /* Passos */
@@ -241,8 +211,8 @@ p{margin:0}
 
 /* Recursos (grade com pesos diferentes) */
 .recursos{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
-.recurso{grid-column:span 2;display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:var(--r-l);background:var(--superficie);border:1px solid var(--linha);transition:transform .25s var(--ease-saida),border-color .25s}
-.recurso:hover{transform:translateY(-3px);border-color:var(--linha-forte)}
+.recurso{grid-column:span 2;display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:var(--r-l);background:var(--superficie);border:1px solid var(--linha);transition:border-color .15s ease}
+.recurso:hover{border-color:var(--linha-forte)}
 .recurso.largo{grid-column:span 6}
 .recurso.destaque{grid-column:span 4;background:linear-gradient(160deg,var(--azul) 0%,#1E40AF 100%);border-color:transparent;color:#fff}
 .recurso.destaque p{color:rgba(255,255,255,.86)}
@@ -323,6 +293,7 @@ p{margin:0}
 .chamada p{margin:16px auto 0;max-width:36em;color:rgba(255,255,255,.86);font-size:18px}
 .chamada .acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px;position:relative;z-index:1}
 .chamada .botao-primario{background:#fff;color:#1E3A8A;box-shadow:none}
+.chamada .botao-primario:hover{background:#E3EBFF}
 .chamada .botao-secundario{color:#fff;border-color:rgba(255,255,255,.5)}
 .chamada .botao-secundario:hover{border-color:#fff}
 .chamada :focus-visible{outline-color:#fff}
@@ -338,9 +309,6 @@ p{margin:0}
 .rodape-legal{margin-top:40px;padding-top:24px;border-top:1px solid var(--linha);font-size:13.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media (max-width:760px){.rodape-grade{grid-template-columns:1fr}}
 
-/* Revelação suave (só com JS; sem JS tudo aparece) */
-.js .revela{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease-saida),transform .7s var(--ease-saida)}
-.js .revela.visivel{opacity:1;transform:none}
 
 /* v1.4.6: fundo do herói com a cena do vídeo (papéis voando) e leve movimento na rolagem */
 .heroi-fundo{position:absolute;top:0;bottom:0;right:0;width:min(54%,840px);pointer-events:none;
@@ -357,16 +325,17 @@ p{margin:0}
   @supports (animation-timeline:scroll()){
     .heroi-fundo{animation:heroi-rola linear both;animation-timeline:scroll(root);animation-range:0 640px}
     @keyframes heroi-rola{to{transform:translateY(90px);opacity:.35}}
-    .heroi .envolve{animation:heroi-texto linear both;animation-timeline:scroll(root);animation-range:0 640px}
-    @keyframes heroi-texto{to{transform:translateY(-36px)}}
   }
 }
 
+/* v1.4.10: menos movimento = sem deslocamento, mas com troca suave de opacidade e cor (nada de corte seco) */
+@keyframes aparecer{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  .js .revela{opacity:1;transform:none}
   .pulso::after{display:none}
+  .peca.nova{animation:aparecer .2s ease both}
+  .alternador .trilho,.faq summary .mais{transition:none}
+  .botao:active{transform:none}
 }
 </style>
 </head>
@@ -472,12 +441,12 @@ p{margin:0}
   <!-- PROBLEMA -->
   <section class="secao secao-alt" aria-labelledby="t-problema">
     <div class="envolve problema">
-      <div class="problema-texto revela">
+      <div class="problema-texto">
         <h2 id="t-problema" style="font-size:clamp(30px,3.8vw,46px);margin-bottom:24px">O diário publica o que o juízo decide. O resto fica no tribunal.</h2>
         <p>O que a outra parte alegou, o que o perito concluiu, o documento que foi juntado — <strong>nada disso sai no diário oficial.</strong></p>
         <p>Para ver, é abrir o sistema do tribunal, processo por processo. O Processo Vivo entra com o seu acesso e traz as peças para você.</p>
       </div>
-      <div class="palco revela" id="palco" aria-label="Exemplo ilustrativo da Pasta digital, com dados fictícios">
+      <div class="palco" id="palco" aria-label="Exemplo ilustrativo da Pasta digital, com dados fictícios">
         <div class="vitrine">
           <div class="vitrine-barra"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>Pasta digital</span><p class="contador"><span id="vitrine-legenda">Publicações</span><strong id="vitrine-total">2</strong></p></div>
           <div class="vitrine-topo">
@@ -498,22 +467,22 @@ p{margin:0}
   <!-- COMO FUNCIONA -->
   <section class="secao" id="como-funciona" aria-labelledby="t-como">
     <div class="envolve">
-      <div class="cabeca revela">
+      <div class="cabeca">
         <h2 id="t-como">Você usa antes de entregar qualquer senha</h2>
         <p>O acesso ao tribunal só entra no último passo, e só se você quiser as peças.</p>
       </div>
       <ol class="passos">
-        <li class="passo revela">
+        <li class="passo">
           <span class="passo-num" aria-hidden="true">1</span>
           <h3>Crie sua conta</h3>
           <p>E-mail e senha. O teste começa na hora, sem falar com ninguém.</p>
         </li>
-        <li class="passo revela">
+        <li class="passo">
           <span class="passo-num" aria-hidden="true">2</span>
           <h3>Informe sua OAB</h3>
           <p>Seus processos entram sozinhos na carteira. Processo novo no seu nome também.</p>
         </li>
-        <li class="passo revela">
+        <li class="passo">
           <span class="passo-num" aria-hidden="true">3</span>
           <h3>Cadastre o acesso ao tribunal</h3>
           <p>Com o seu usuário do Projudi, as peças das partes passam a vir junto, na Pasta digital.</p>
@@ -525,38 +494,38 @@ p{margin:0}
   <!-- RECURSOS -->
   <section class="secao secao-alt" id="recursos" aria-labelledby="t-recursos">
     <div class="envolve">
-      <div class="cabeca revela">
+      <div class="cabeca">
         <h2 id="t-recursos">Tudo o que mudou no processo, num lugar só</h2>
         <p>Feito para o advogado que tem processos demais para conferir à mão.</p>
       </div>
       <div class="recursos">
-        <article class="recurso destaque revela">
+        <article class="recurso destaque">
           <span class="recurso-icone" aria-hidden="true"><svg class="icone"><use href="#i-doc"/></svg></span>
           <h3>Pasta digital com as peças das partes</h3>
           <p>Petição inicial, contestação, laudo, documentos juntados. Marque as peças que quer, leia lado a lado e baixe tudo combinado num PDF só.</p>
           <span class="plano">Planos Intermediário e Avançado · TJGO</span>
         </article>
-        <article class="recurso revela">
+        <article class="recurso">
           <span class="recurso-icone" aria-hidden="true"><svg class="icone"><use href="#i-sino"/></svg></span>
           <h3>Aviso de novidade</h3>
           <p>E-mail curto com o que mudou. E um aviso quando não conseguimos verificar — silêncio nunca quer dizer “nada aconteceu”.</p>
         </article>
-        <article class="recurso revela">
+        <article class="recurso">
           <span class="recurso-icone" aria-hidden="true"><svg class="icone"><use href="#i-lupa"/></svg></span>
           <h3>Atualizações em ordem</h3>
           <p>O que pede providência aparece primeiro. Marque o que já cumpriu e filtre por período, tribunal ou cliente.</p>
         </article>
-        <article class="recurso revela">
+        <article class="recurso">
           <span class="recurso-icone" aria-hidden="true"><svg class="icone"><use href="#i-cal"/></svg></span>
           <h3>Calendário com lembretes</h3>
           <p>Eventos dos processos num feed que entra no seu Google Agenda ou Outlook, com lembretes.</p>
         </article>
-        <article class="recurso revela">
+        <article class="recurso">
           <span class="recurso-icone" aria-hidden="true"><svg class="icone"><use href="#i-recibo"/></svg></span>
           <h3>Custos do processo</h3>
           <p>Lance o que adiantou, registre o que o cliente pagou e apresente a prestação de contas em PDF. Comprovantes vão para o seu Google Drive.</p>
         </article>
-        <article class="recurso largo revela">
+        <article class="recurso largo">
           <span class="recurso-icone" aria-hidden="true"><svg class="icone"><use href="#i-ia"/></svg></span>
           <h3>Análise de peças com IA</h3>
           <p>Resumo e pontos de atenção de uma peça do processo. Roda só quando você clica, e é sempre para conferir.</p>
@@ -569,13 +538,13 @@ p{margin:0}
   <!-- NÚMEROS -->
   <section class="secao" aria-labelledby="t-numeros">
     <div class="envolve">
-      <div class="cabeca revela">
+      <div class="cabeca">
         <h2 id="t-numeros">Medido em processo real, não em apresentação</h2>
       </div>
-      <div class="numeros revela" id="numeros">
-        <div class="numero"><b data-conta="278">278</b><span>documentos recuperados de um único processo no TJGO</span></div>
-        <div class="numero"><b data-conta="361">361</b><span>andamentos de um processo em que sistemas que leem só o diário mostram 8</span></div>
-        <div class="numero"><b data-conta="130">130</b><span>processos encontrados numa só consulta por OAB, com filtro por cliente</span></div>
+      <div class="numeros" id="numeros">
+        <div class="numero"><b>278</b><span>documentos recuperados de um único processo no TJGO</span></div>
+        <div class="numero"><b>361</b><span>andamentos de um processo em que sistemas que leem só o diário mostram 8</span></div>
+        <div class="numero"><b>130</b><span>processos encontrados numa só consulta por OAB, com filtro por cliente</span></div>
         <div class="numero"><b>1 h</b><span>intervalo entre as buscas de publicações novas no seu nome</span></div>
       </div>
     </div>
@@ -584,15 +553,15 @@ p{margin:0}
   <!-- SEGURANÇA -->
   <section class="secao secao-alt" id="seguranca" aria-labelledby="t-seguranca">
     <div class="envolve seguranca">
-      <div class="cabeca revela" style="margin-bottom:0">
+      <div class="cabeca" style="margin-bottom:0">
         <h2 id="t-seguranca">Sua senha do tribunal tratada como deve ser</h2>
         <p>Advogado desconfia — e com razão. Por isso o cuidado está escrito, item por item.</p>
       </div>
       <ul class="lista-segura">
-        <li class="revela"><svg class="icone" aria-hidden="true"><use href="#i-cadeado"/></svg><div><strong>Cifrada com AES-256-GCM</strong><span>E a chave fica fora do banco: um vazamento do banco não entrega credencial nenhuma.</span></div></li>
-        <li class="revela"><svg class="icone" aria-hidden="true"><use href="#i-repetir"/></svg><div><strong>Uma tentativa por consulta</strong><span>O sistema nunca insiste, para não arriscar o bloqueio da sua conta no tribunal.</span></div></li>
-        <li class="revela"><svg class="icone" aria-hidden="true"><use href="#i-olho-fechado"/></svg><div><strong>Nunca à vista</strong><span>A senha não aparece em log, em tela nem em resposta do sistema.</span></div></li>
-        <li class="revela"><svg class="icone" aria-hidden="true"><use href="#i-escudo"/></svg><div><strong>Cada conta isolada</strong><span>Você vê só o que é seu. Peça sigilosa não vai para o seu Google Drive.</span></div></li>
+        <li><svg class="icone" aria-hidden="true"><use href="#i-cadeado"/></svg><div><strong>Cifrada com AES-256-GCM</strong><span>E a chave fica fora do banco: um vazamento do banco não entrega credencial nenhuma.</span></div></li>
+        <li><svg class="icone" aria-hidden="true"><use href="#i-repetir"/></svg><div><strong>Uma tentativa por consulta</strong><span>O sistema nunca insiste, para não arriscar o bloqueio da sua conta no tribunal.</span></div></li>
+        <li><svg class="icone" aria-hidden="true"><use href="#i-olho-fechado"/></svg><div><strong>Nunca à vista</strong><span>A senha não aparece em log, em tela nem em resposta do sistema.</span></div></li>
+        <li><svg class="icone" aria-hidden="true"><use href="#i-escudo"/></svg><div><strong>Cada conta isolada</strong><span>Você vê só o que é seu. Peça sigilosa não vai para o seu Google Drive.</span></div></li>
       </ul>
     </div>
   </section>
@@ -600,16 +569,16 @@ p{margin:0}
   <!-- COBERTURA -->
   <section class="secao" id="cobertura" aria-labelledby="t-cobertura">
     <div class="envolve">
-      <div class="cabeca revela">
+      <div class="cabeca">
         <h2 id="t-cobertura">Preferimos dizer onde funciona a prometer o Brasil inteiro</h2>
       </div>
       <div class="cobertura">
-        <article class="cobertura-cartao revela">
+        <article class="cobertura-cartao">
           <h3><svg class="icone" aria-hidden="true" style="color:var(--azul)"><use href="#i-martelo"/></svg>Acompanhamento</h3>
           <p>Consulta, acompanhamento, busca por OAB e aviso de novidade.</p>
           <ul class="chips"><li>27 Tribunais de Justiça</li><li>6 TRFs</li><li>24 TRTs</li><li>TST</li></ul>
         </article>
-        <article class="cobertura-cartao revela">
+        <article class="cobertura-cartao">
           <h3><svg class="icone" aria-hidden="true" style="color:var(--vivo)"><use href="#i-mapa"/></svg>Peças das partes</h3>
           <p>Hoje no Tribunal de Justiça de Goiás, nos processos em que você tem procuração nos autos — é o próprio tribunal que controla esse acesso.</p>
           <ul class="chips"><li class="forte">TJGO · Projudi</li></ul>
@@ -621,7 +590,7 @@ p{margin:0}
   <!-- PLANOS (lidos do app) -->
   <section class="secao secao-alt" id="planos" aria-labelledby="pv-planos-titulo">
     <div class="envolve" id="pv-planos">
-      <div class="cabeca centro revela">
+      <div class="cabeca centro">
         <h2 id="pv-planos-titulo">Planos</h2>
         <p data-texto-planos>Comece com 7 dias grátis. Cadastro e pagamento acontecem no aplicativo, com renovação automática no cartão pelo Mercado Pago.</p>
       </div>
@@ -636,7 +605,7 @@ p{margin:0}
   <!-- DÚVIDAS -->
   <section class="secao" id="duvidas" aria-labelledby="t-duvidas">
     <div class="envolve">
-      <div class="cabeca centro revela"><h2 id="t-duvidas">Dúvidas</h2></div>
+      <div class="cabeca centro"><h2 id="t-duvidas">Dúvidas</h2></div>
       <div class="faq">
         <details><summary>É seguro informar minha senha do Projudi?<span class="mais" aria-hidden="true">+</span></summary>
           <p class="resposta">A senha fica cifrada (AES-256-GCM) com a chave guardada fora do banco, nunca aparece em log nem em tela, e o sistema faz uma única tentativa por consulta. E ela só é pedida se você quiser as peças: o acompanhamento funciona sem ela.</p></details>
@@ -656,7 +625,7 @@ p{margin:0}
 
   <!-- CHAMADA FINAL -->
   <section class="envolve" aria-labelledby="t-final">
-    <div class="chamada revela">
+    <div class="chamada">
       <h2 id="t-final">Seus processos verificados todos os dias — e um aviso quando não conseguirmos verificar.</h2>
       <p>Crie a conta, informe sua OAB e veja sua carteira aparecer.</p>
       <div class="acoes">
@@ -735,7 +704,7 @@ p{margin:0}
     <div class="rodape-legal">
       <!-- CNPJ: para mostrar, acrescente " · CNPJ 00.000.000/0000-00" depois do nome, na linha abaixo -->
       <p>Processo Vivo é fornecido por Autran Rocha Sociedade Individual de Advocacia · Goiânia/GO</p>
-      <p>© <span id="ano">2026</span> Processo Vivo · site v1.4.9</p>
+      <p>© <span id="ano">2026</span> Processo Vivo · site v1.4.10</p>
     </div>
   </div>
 </footer>
@@ -837,27 +806,6 @@ p{margin:0}
       setTimeout(function () { if (!interagiu) mostrar('vivo'); }, 1200);
     }, { threshold: 0.6 });
     ioPalco.observe(palco);
-  }
-
-  // ---------- Revelação ao rolar + contadores ----------
-  var revelaveis = document.querySelectorAll('.revela, #numeros');
-  if ('IntersectionObserver' in window && !semMovimento) {
-    var io = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var el = en.target; el.classList.add('visivel'); io.unobserve(el);
-        if (el.id === 'numeros') el.querySelectorAll('[data-conta]').forEach(function (b) {
-          var alvo = parseInt(b.getAttribute('data-conta'), 10), ini = performance.now();
-          (function passo() {
-            var k = Math.min(1, (performance.now() - ini) / 1300); k = 1 - Math.pow(1 - k, 3);
-            b.textContent = Math.round(alvo * k); if (k < 1) requestAnimationFrame(passo);
-          })();
-        });
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-    revelaveis.forEach(function (el) { io.observe(el); });
-  } else {
-    revelaveis.forEach(function (el) { el.classList.add('visivel'); });
   }
 
   // ---------- Planos (GET {APP_URL}/v1/planos) — mesma lógica segura do trecho v0.50.0 ----------
