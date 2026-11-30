@@ -20,7 +20,7 @@ Veja o passo a passo em `COMO-ATUALIZAR.md`.
 | `og-image.png` | imagem do link compartilhado |
 | `img/processovivo-logo.svg`, `img/processovivo-logo-escuro.svg`, `img/processovivo-simbolo.svg` | logos oficiais (opcionais para o site) |
 | `robots.txt`, `sitemap.xml` | indexação no Google |
-| `privacidade.html`, `termos.html` | Política de Privacidade e Termos de Uso (v1.7, desde 09/11/2026) |
+| `privacidade.html`, `termos.html` | Política de Privacidade e Termos de Uso (v1.8, desde 30/11/2026) |
 | `LEIA-ME.md` | notas da versão (não vai para o servidor) |
 
 Desde a v1.4.5, os Termos (`termos.html`) e a Privacidade (`privacidade.html`) moram aqui e são publicados junto com o site. O Pixel da Meta só pode ficar no ar com uma Política que o cite (v1.7 ou posterior).
