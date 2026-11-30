@@ -45,9 +45,11 @@ th{font-size:.8125rem;text-transform:uppercase;letter-spacing:.05em;color:#47556
 <main>
 
 <h1>Política de privacidade</h1>
-<p class="meta">Versão 1.7, em vigor desde 9 de novembro de 2026</p>
+<p class="meta">Versão 1.8, em vigor desde 30 de novembro de 2026</p>
 
 <p>Esta política explica quais dados o Processo Vivo trata, para quê, com quem compartilha e como você exerce os seus direitos previstos na Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
+
+<p><b>O que mudou na versão 1.8:</b> incluímos a equipe do escritório: o advogado pode convidar colaboradores, como estagiários, por e-mail, e escolher quais processos cada um acompanha e quais áreas pode usar (itens 1, 2, 9, 12 e 13). Passamos a descrever duas funções que usam o acesso ao tribunal que você cadastra: a verificação automática dos processos acompanhados no Projudi, que procura atos ainda não publicados no Diário, e a leitura das partes do processo direto dos autos (itens 2, 4, 5 e 9). Nada mudou na IA, no Google, na cobrança, nos fornecedores ou nos seus direitos. A versão 1.7 vigorou de 9 de novembro de 2026 até a véspera desta data.</p>
 
 <p><b>O que mudou na versão 1.7:</b> incluímos a entrada com a conta Google (&quot;Entrar com Google&quot;), opcional: ao usá-la, recebemos do Google o seu nome, o seu e-mail e um identificador da sua conta Google, só para criar ou reconhecer a sua conta (itens 2, 3, 7, 8 e 9). Incluímos também o Pixel da Meta no site processovivo.com.br, que só é carregado se você aceitar os cookies de publicidade, para medir os anúncios do Processo Vivo no Facebook e no Instagram (itens 3, 8 e 10), e o chat de atendimento do site, em que você pode mandar perguntas à nossa equipe (itens 2, 3, 9 e 10). O sistema continua sem cookies de publicidade. Nada mudou no Google Drive, na IA, na cobrança ou nos seus direitos. A versão 1.6 vigorou de 5 de novembro de 2026 até a véspera desta data.</p>
 
@@ -66,6 +68,7 @@ th{font-size:.8125rem;text-transform:uppercase;letter-spacing:.05em;color:#47556
   <tbody>
     <tr><td>Cadastro, acesso, assinatura, pagamento, segurança e registros de acesso</td><td>Processo Vivo</td><td>Controlador</td></tr>
     <tr><td>Processos acompanhados, peças, análises por IA pedidas pelo advogado, calendário e Centro de custos, com os dados das partes e dos clientes</td><td>O advogado, que escolhe os processos e o que fazer com as informações</td><td>Operador: trata os dados em nome do advogado, segundo as instruções que ele dá ao usar o sistema</td></tr>
+    <tr><td>Equipe do escritório: quem é convidado, quais processos cada colaborador vê e quais áreas ele pode usar</td><td>O advogado titular da conta, que convida e decide o que liberar</td><td>Operador quanto aos dados dos processos que o colaborador vê; controlador dos dados de cadastro e acesso do colaborador (nome, e-mail, senha e registros de acesso)</td></tr>
     <tr><td>Medição da qualidade da IA, com as avaliações e os resultados guardados, e prevenção de abuso</td><td>Processo Vivo</td><td>Controlador, para essa finalidade própria, com os dados limitados ao descrito no item 6</td></tr>
   </tbody>
 </table>
@@ -76,18 +79,21 @@ th{font-size:.8125rem;text-transform:uppercase;letter-spacing:.05em;color:#47556
 <table>
   <thead><tr><th>Dado</th><th>Para quê</th></tr></thead>
   <tbody>
-    <tr><td>Nome e e-mail</td><td>Criar e identificar a sua conta; enviar avisos de movimentação, de falha de verificação, de vencimento da assinatura, de falha de pagamento, o resumo do calendário (se você o mantiver ligado) e o link de recuperação de senha.</td></tr>
+    <tr><td>Nome e e-mail</td><td>Criar e identificar a sua conta; enviar avisos de movimentação, de falha de verificação, de vencimento da assinatura, de falha de pagamento, o resumo do calendário (se você o mantiver ligado) e o link de recuperação de senha. Se você for colaborador de uma equipe, os avisos de movimentação e de falha de verificação trazem só os processos atribuídos a você.</td></tr>
     <tr><td>Senha de acesso ao Processo Vivo</td><td>Autenticar você. Guardamos apenas um resumo criptográfico (<i>hash</i> scrypt); a senha em si não fica armazenada. Quem cria a conta pela entrada com Google não tem senha até criar uma em &quot;Esqueci minha senha&quot;.</td></tr>
     <tr><td>Identificador da sua conta Google, nome e e-mail recebidos do Google (se você usar &quot;Entrar com Google&quot;)</td><td>Reconhecer a sua conta nas próximas entradas (o identificador) e criar ou ligar a conta (nome e e-mail). Não recebemos a sua senha do Google, não guardamos nenhuma chave de acesso dele e não lemos nada além disso. Veja o item 7.</td></tr>
+    <tr><td>E-mail de quem você convida para a equipe do escritório</td><td>Enviar o convite e reconhecer quem o aceitou. Guardamos o e-mail convidado e um resumo criptográfico do link; o link em si não fica guardado. Veja o item 13.</td></tr>
+    <tr><td>Dados do colaborador da equipe (nome, e-mail, senha guardada como <i>hash</i>, escritório a que pertence, processos atribuídos, áreas liberadas e as datas de entrada e de encerramento do acesso)</td><td>Permitir que o colaborador entre com o próprio usuário e veja só o que o advogado liberou, e mostrar ao advogado quem tem acesso a quê. Veja o item 13.</td></tr>
     <tr><td>Número e UF da OAB</td><td>Encontrar as publicações no seu nome, vigiar a sua inscrição e indicar quando uma intimação é dirigida a outro advogado.</td></tr>
     <tr><td>Processos que você acompanha e os dados deles (partes, advogados, andamentos, publicações)</td><td>Montar a sua carteira, verificar mudanças e avisar você. São dados públicos ou de acesso do próprio advogado, obtidos das fontes descritas no item 4.</td></tr>
+    <tr><td>Partes do processo lidas nos autos do tribunal (nome, polo, se é pessoa física ou jurídica e os advogados, com a OAB)</td><td>Mostrar a lista completa de partes na tela do processo e nas colunas de partes, quando você tem o acesso ao tribunal cadastrado. Vêm da mesma consulta que traz as peças. Não lemos nem guardamos CPF, CNPJ ou endereço das partes, mesmo quando o tribunal os entrega. Processos em segredo de justiça ficam de fora.</td></tr>
     <tr><td>Rótulo de cliente que você dá a cada processo</td><td>Organizar e filtrar a sua carteira e agrupar os custos por cliente.</td></tr>
     <tr><td>Eventos do calendário (tipo, data, hora, processo, observação, situação) e as suas escolhas de lembrete e de resumo por e-mail</td><td>Mostrar a sua agenda. Os eventos lidos dos andamentos nascem como sugestão e só valem quando você confirma. Os avisos de prazo criados a partir da análise por IA ficam marcados como data calculada (veja o item 6).</td></tr>
     <tr><td>Link de assinatura da agenda (feed)</td><td>Levar os eventos para o aplicativo de calendário que você escolher. Guardamos só um resumo criptográfico do link. Veja o item 8.</td></tr>
     <tr><td>Lançamentos de custos do processo (data, descrição, categoria, valor, quem pagou, se é a cobrar, recebimentos e situação)</td><td>Controlar as despesas do processo, calcular os totais e o saldo a cobrar e gerar os relatórios em PDF e planilha, que você pede. Os relatórios são gerados na hora e não ficam guardados. Valores, descrições e nomes não vão para os registros técnicos do sistema.</td></tr>
     <tr><td>Histórico dos lançamentos (o que foi alterado ou cancelado e quando)</td><td>Dar rastreabilidade aos custos lançados. O histórico acompanha o lançamento e é guardado enquanto a conta existir.</td></tr>
     <tr><td>Registro dos comprovantes anexados (nome, tamanho, data e identificador do arquivo no seu Drive)</td><td>Mostrar a você quais comprovantes estão ligados a cada lançamento e abrir o arquivo no seu Drive. O arquivo em si não fica conosco. Veja o item 7.</td></tr>
-    <tr><td>Credencial de acesso ao tribunal (usuário e senha do Projudi)</td><td>Buscar as peças dos processos em que você está habilitado, somente quando você pede. Veja o item 5.</td></tr>
+    <tr><td>Credencial de acesso ao tribunal (usuário e senha do Projudi)</td><td>Buscar as peças e as partes dos processos em que você está habilitado, quando você ou um colaborador da sua equipe pede, e verificar automaticamente se houve mudança no tribunal nos processos que você acompanha. Veja o item 5.</td></tr>
     <tr><td>Registro das peças baixadas (nome, tamanho e data)</td><td>Mostrar o que você já baixou.</td></tr>
     <tr><td>Arquivos das peças dos processos</td><td>Permitir que você leia, junte e baixe as peças. Ficam guardados só temporariamente, por até 24 horas, separados por conta e fora das cópias de segurança. Peças sigilosas e processos em segredo de justiça não são guardados.</td></tr>
     <tr><td>Resultados de análises de atos e resumos por IA</td><td>Mostrar o resultado e medir a qualidade do recurso. Guardamos o resultado com os identificadores trocados por marcadores, e não o texto original do ato. Veja o item 6.</td></tr>
@@ -128,13 +134,15 @@ th{font-size:.8125rem;text-transform:uppercase;letter-spacing:.05em;color:#47556
 <ul>
   <li><b>DataJud</b>, a base pública do Conselho Nacional de Justiça, para a consulta por número.</li>
   <li><b>Diário de Justiça Eletrônico Nacional (DJEN)</b>, para publicações e para a vigilância pela OAB.</li>
-  <li><b>Sistema do tribunal (Projudi/TJGO)</b>, com a sua credencial, para as peças, somente quando você cadastra o acesso. A consulta usa o Modelo Nacional de Interoperabilidade (MNI), a interface de comunicação entre sistemas definida pelo CNJ.</li>
+  <li><b>Sistema do tribunal (Projudi/TJGO)</b>, com a sua credencial, somente quando você cadastra o acesso: para as peças e as partes do processo, e para a verificação automática dos processos acompanhados, que encontra atos ainda não publicados no Diário. A consulta usa o Modelo Nacional de Interoperabilidade (MNI), a interface de comunicação entre sistemas definida pelo CNJ.</li>
 </ul>
 
 <h2>5. A sua credencial de tribunal</h2>
 <ul>
   <li>É guardada cifrada com AES-256-GCM. A chave que a decifra fica fora do banco de dados.</li>
-  <li>É usada apenas para buscar as peças que você pede, com uma única tentativa por consulta.</li>
+  <li>É usada para duas coisas: buscar as peças que você, ou um colaborador da sua equipe, pede; e, nos processos que você acompanha, verificar periodicamente se houve mudança no tribunal. Essa verificação primeiro pergunta ao tribunal se algo mudou e só faz a consulta completa quando mudou, uma de cada vez.</li>
+  <li>Cada consulta é feita uma única vez. Se o tribunal recusar a senha, o sistema para de usá-la até você atualizá-la, para não provocar bloqueio da sua conta no tribunal.</li>
+  <li>Os colaboradores da sua equipe usam esse acesso pelos processos atribuídos a eles, mas nunca veem o usuário nem a senha, e não podem alterá-los nem apagá-los.</li>
   <li>Nunca aparece em registros do sistema, em telas nem em respostas.</li>
   <li>Você pode apagá-la a qualquer momento em &quot;Meus acessos&quot;.</li>
 </ul>
@@ -172,7 +180,7 @@ th{font-size:.8125rem;text-transform:uppercase;letter-spacing:.05em;color:#47556
 <ul>
   <li><b>Necessidade.</b> Cabe ao advogado avaliar, antes de clicar, se a análise daquela peça, ou daquele conjunto de peças, é necessária para a atuação dele no processo. O sistema nunca envia peças por conta própria.</li>
   <li><b>Minimização.</b> Os mesmos marcadores acima são aplicados, e peças sigilosas ou de processos em segredo de justiça, onde costumam estar os dados de crianças e adolescentes, não são enviadas.</li>
-  <li><b>Acesso.</b> O resultado só aparece para a conta que pediu a análise. A área administrativa não mostra o conteúdo das análises.</li>
+  <li><b>Acesso.</b> O resultado só aparece dentro da conta que pediu a análise: para o advogado titular e, se houver, para os colaboradores da equipe com aquele processo atribuído. A área administrativa não mostra o conteúdo das análises.</li>
   <li><b>Retenção.</b> Os trechos guardados no resultado podem conter dados pessoais, inclusive sensíveis, e são apagados com ele em até 30 dias.</li>
   <li><b>Compartilhamento.</b> Só com o OpenRouter e o provedor do modelo, nas condições abaixo, e nunca para treinamento.</li>
 </ul>
@@ -240,6 +248,9 @@ th{font-size:.8125rem;text-transform:uppercase;letter-spacing:.05em;color:#47556
   <li><b>Resultados de análises de atos e resumos por IA e avaliações:</b> enquanto a conta existir.</li>
   <li><b>Lançamentos de custos, histórico e registro dos comprovantes:</b> enquanto a conta existir, mesmo que você deixe de acompanhar o processo. Você pode exportá-los em planilha a qualquer momento, inclusive antes de pedir a exclusão. Depois de um pedido de exclusão, são apagados em até 30 dias, com o histórico. Os comprovantes que estão no seu Google Drive não são apagados por nós, porque ficam na sua conta do Google.</li>
   <li><b>Acesso ao Google Drive:</b> até você desconectar.</li>
+  <li><b>Partes do processo lidas no tribunal:</b> enquanto a conta existir; são substituídas a cada nova leitura e removidas se o tribunal passar a declarar o processo sob sigilo.</li>
+  <li><b>Convites da equipe:</b> o link vale por 7 dias e uma única vez. O registro do convite (e-mail e datas) fica guardado enquanto a conta do escritório existir.</li>
+  <li><b>Vínculo do colaborador com a equipe:</b> enquanto a conta do escritório existir, inclusive depois de encerrado o acesso, para registrar quem teve acesso e em que período. Os processos atribuídos são apagados no encerramento. O colaborador pode pedir a exclusão dos dados pessoais dele pelo canal do item 11.</li>
   <li><b>Identificador da conta Google (entrada com Google):</b> até você desligar em &quot;Minha conta&quot; ou excluir a conta.</li>
   <li><b>Registros de pagamento e do aceite dos Termos:</b> mantidos mesmo depois da exclusão da conta, pelo prazo que a lei exigir para fins fiscais e contábeis e para a defesa de direitos, em regra por 5 anos.</li>
   <li><b>Conversas do chat de atendimento do site:</b> enquanto forem necessárias para responder e acompanhar o seu atendimento. Você pode pedir a exclusão a qualquer momento (item 11).</li>
@@ -251,7 +262,7 @@ th{font-size:.8125rem;text-transform:uppercase;letter-spacing:.05em;color:#47556
 
 <h2>10. Cookies e armazenamento no navegador</h2>
 <p>O sistema usa um único cookie, <b>essencial</b>, que mantém você conectado (<code>__Host-processovivo_sessao</code>). Ele não serve para publicidade nem para rastreamento.</p>
-<p>O sistema também guarda no seu navegador, sem enviar a nós, preferências e informações de funcionamento: o tema escolhido (claro ou escuro), a largura dos painéis, o plano escolhido no site até o fim do cadastro e um código aleatório que permite usar os botões Voltar e Avançar sem pôr o número do processo no endereço da página. Nada disso identifica você nem serve para rastreamento. Você pode apagar esses dados nas configurações do navegador.</p>
+<p>O sistema também guarda no seu navegador, sem enviar a nós, preferências e informações de funcionamento: o tema escolhido (claro ou escuro), a largura dos painéis, a escolha do menu, se você já respondeu ao convite para instalar o aplicativo, o plano escolhido no site até o fim do cadastro e um código aleatório que permite usar os botões Voltar e Avançar sem pôr o número do processo no endereço da página. Nada disso identifica você nem serve para rastreamento. Você pode apagar esses dados nas configurações do navegador. Se você instalar o sistema como aplicativo no celular ou no computador, ele também não guarda no aparelho dados dos processos nem respostas do sistema.</p>
 <p>O site processovivo.com.br só usa cookies se você aceitar: nesse caso, o Pixel da Meta grava cookies de publicidade (como <code>_fbp</code>) para medir os anúncios do Processo Vivo no Facebook e no Instagram. Se você recusar, o Pixel não é carregado. Você pode mudar a escolha a qualquer momento pelo link &quot;Cookies&quot; no rodapé do site. O sistema (a área em que você entra com a sua conta) não carrega o Pixel. O chat de atendimento do site guarda no seu navegador um identificador da conversa, só para você continuar a mesma conversa ao voltar ao site; ele não serve para publicidade. A página de pagamento do Mercado Pago é um site à parte, com os próprios cookies, regidos pela política dele.</p>
 
 <h2>11. Seus direitos</h2>
@@ -268,14 +279,28 @@ th{font-size:.8125rem;text-transform:uppercase;letter-spacing:.05em;color:#47556
   <li>revisão de decisões tomadas unicamente com base em tratamento automatizado.</li>
 </ul>
 <p>Escreva para <a href="mailto:contato@processovivo.com.br">contato@processovivo.com.br</a>. Respondemos em até 15 dias. Se não pudermos atender um pedido, por exemplo porque a lei exige a guarda do dado, explicamos o motivo. Você também pode apresentar reclamação à Agência Nacional de Proteção de Dados (ANPD).</p>
+<p>Se você é colaborador de uma equipe, pode pedir diretamente a nós o acesso, a correção ou a exclusão dos seus dados de cadastro. O que você viu ou fez nos processos do escritório diz respeito ao advogado titular.</p>
 <p>Os pedidos sobre os dados dos processos, das peças e dos custos de um cliente devem ser dirigidos ao advogado, que é o controlador desses dados. Se recebermos um pedido assim, encaminhamos ao advogado responsável e o ajudamos no que for técnico.</p>
 
 <h2>12. Segurança e incidentes</h2>
-<p>Adotamos medidas técnicas para proteger os dados, entre elas: senha de acesso guardada como <i>hash</i>, credencial de tribunal e acesso ao Google cifrados, ambiente isolado por conta, peças fora das cópias de segurança, texto das peças fora do banco de dados, conexão cifrada (HTTPS), nenhum dado de cartão armazenado por nós e cópias de segurança verificadas.</p>
+<p>Adotamos medidas técnicas para proteger os dados, entre elas: senha de acesso guardada como <i>hash</i>, credencial de tribunal e acesso ao Google cifrados, ambiente isolado por conta, colaboradores da equipe limitados no servidor aos processos e áreas liberados (conferido a cada pedido), peças fora das cópias de segurança, texto das peças fora do banco de dados, conexão cifrada (HTTPS), nenhum dado de cartão armazenado por nós e cópias de segurança verificadas.</p>
 <p><b>Acesso interno.</b> A área administrativa do Processo Vivo é usada pelo operador e por pessoas autorizadas por ele, cada uma com usuário e senha próprios e acesso só às áreas liberadas. Ela mostra dados de conta, assinatura e funcionamento, e não o conteúdo dos processos, das peças ou dos custos. As alterações feitas ali ficam registradas com o autor.</p>
 <p>Em caso de incidente de segurança que possa causar risco ou dano relevante, comunicaremos você e a ANPD nos prazos da regulamentação da ANPD.</p>
 
-<h2>13. Mudanças nesta política</h2>
+<h2>13. Equipe do escritório</h2>
+<p>O advogado titular da conta pode dar acesso a colaboradores do escritório, como estagiários. Cada colaborador entra com o próprio usuário e senha: a senha do advogado nunca é compartilhada.</p>
+<ul>
+  <li><b>Convite.</b> O advogado informa o e-mail do colaborador. Enviamos o convite por e-mail (pelo mesmo serviço de envio do item 8), e o advogado também pode copiar o link na tela. O link vale por 7 dias, uma única vez. Quem aceita cria nome e senha e passa a fazer parte da equipe daquele escritório.</li>
+  <li><b>O que o colaborador vê.</b> Só os processos que o advogado atribuiu a ele: as atualizações, a tela do processo com as partes e a linha do tempo, as peças, a Pasta digital e as funções de inteligência artificial do plano do escritório. As análises que ele pede contam no limite de uso da conta do escritório e ficam guardadas nela, nas mesmas condições do item 6.</li>
+  <li><b>Acesso ao tribunal.</b> Para buscar peças, o colaborador usa o acesso ao tribunal cadastrado pelo advogado, sem nunca ver o usuário ou a senha (item 5). No tribunal, essas consultas aparecem como feitas com a credencial do advogado.</li>
+  <li><b>Áreas liberadas por pessoa.</b> O advogado pode liberar a cada colaborador, separadamente, o Calendário e o Centro de custos, limitados aos processos atribuídos a ele, e a Assinatura e pagamento do escritório. Essas áreas começam desligadas. O cadastro do acesso ao tribunal, o Google Drive, a vigilância pela OAB e a gestão da própria equipe ficam sempre só com o advogado.</li>
+  <li><b>E-mails.</b> O advogado continua recebendo os avisos de sempre. Cada colaborador recebe os avisos de movimentação e de falha de verificação só dos processos atribuídos a ele, com o mesmo conteúdo reduzido (número do processo, tipo do ato e data).</li>
+  <li><b>Encerrar o acesso.</b> O advogado pode encerrar o acesso de um colaborador a qualquer momento. As sessões dele caem na hora, os processos atribuídos são desfeitos e ele não consegue mais entrar como membro da equipe.</li>
+  <li><b>Registros.</b> O registro de acesso do item 9 é gravado com a conta do próprio colaborador, separado do advogado.</li>
+  <li><b>Responsabilidade.</b> Ao dar acesso, o advogado compartilha com o colaborador dados dos processos e dos clientes, dos quais é o controlador. Cabe a ele escolher quem convida e o que libera, orientar o colaborador sobre o sigilo profissional e a proteção de dados, e encerrar o acesso quando o vínculo terminar. O escritório responde pelo uso que os colaboradores convidados fazem do acesso.</li>
+</ul>
+
+<h2>14. Mudanças nesta política</h2>
 <p>Se esta política mudar de forma relevante, avisaremos por e-mail antes de a mudança valer. A versão e a data em vigor ficam sempre no topo desta página, e as versões anteriores ficam disponíveis a pedido.</p>
 
 <a class="voltar" href="index.html">← Voltar para o início</a>
