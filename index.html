@@ -31,7 +31,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!--
-  SITE DE VENDAS — Processo Vivo — site v1.4.10 (30/11/2026) — versão para produção
+  SITE DE VENDAS — Processo Vivo — site v1.4.11 (10/12/2026) — versão para produção
+  v1.4.11: Google Analytics 4 só depois do consentimento; a faixa de cookies passa a ter duas finalidades (medição de visitas e publicidade), com "Escolher"; quem respondeu à faixa antiga vê a nova uma vez
   v1.4.10: menos movimento, mais acabamento (regras de animação do Emil Kowalski): sem "aparecer ao rolar" nas seções, sem paralaxe no texto do topo, números sem contagem, ponto do selo pulsa uma vez, botões e cartões sem "levantar" no mouse (só cor e um leve afundar ao clicar), vitrine e seletor mais rápidos, menos movimento sem cortes secos; CSS sem uso removido
   v1.4.9: favicon refeito a partir do símbolo do logo (favicon.ico 16/32/48, PNGs 16/32, apple-touch-icon sem cantos transparentes, ícones 192/512 e site.webmanifest), com ?v=2 para o navegador trocar o ícone guardado; termos e privacidade usam os mesmos ícones
   v1.4.8: o vídeo do topo toca uma vez (4,4 s) e para no último quadro, sem loop; img/heroi-papeis-fim.webp é o quadro parado para quem pede menos movimento
@@ -926,29 +927,52 @@ p{margin:0}
     };
   })(document,'script');
 </script>
-<!-- Faixa de cookies + Pixel da Meta — site v1.4.5. O Pixel só carrega depois de "Aceitar" (LGPD, art. 7º, I).
-     A escolha fica no navegador (localStorage "pv_cookies"); o link "Cookies" do rodapé reabre a faixa. -->
+<!-- Faixa de cookies — site v1.4.11. Duas finalidades, cada uma com o seu consentimento (LGPD, art. 7º, I):
+     "medicao" = Google Analytics 4 (contar visitas), "publicidade" = Pixel da Meta. Nada carrega antes da escolha.
+     A escolha fica no navegador (localStorage "pv_cookies2", JSON {medicao, publicidade}); o link "Cookies" do rodapé reabre a faixa.
+     Quem respondeu à faixa antiga (v1.4.5, "pv_cookies" só da Meta) vê a faixa de novo, porque a medição é finalidade nova;
+     até responder, vale o que já tinha escolhido para a Meta. -->
 <div id="pv-cookies" role="dialog" aria-live="polite" aria-label="Cookies" hidden
   style="position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:640px;margin:0 auto;background:#0b192c;color:#fff;border-radius:12px;padding:16px 18px;font:15px/1.5 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)">
-  <p style="margin:0 0 12px">Usamos cookies de publicidade da Meta (Facebook e Instagram) para medir nossos anúncios. Eles só são usados se você aceitar. <a href="/privacidade.html" style="color:#7fd4ff">Saiba mais</a></p>
+  <p style="margin:0 0 12px">Usamos cookies para contar as visitas do site (Google Analytics) e para medir nossos anúncios (Meta: Facebook e Instagram). Eles só são usados se você aceitar. <a href="/privacidade.html#cookies" style="color:#7fd4ff">Saiba mais</a></p>
+  <div id="pv-cookies-opcoes" hidden style="margin:0 0 12px">
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;cursor:pointer"><input type="checkbox" id="pv-ck-medicao" style="margin-top:4px;width:18px;height:18px"> <span><b>Medição de visitas</b> (Google Analytics): quantas pessoas visitam o site e de onde vêm.</span></label>
+    <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="pv-ck-publicidade" style="margin-top:4px;width:18px;height:18px"> <span><b>Publicidade</b> (Pixel da Meta): medir os anúncios no Facebook e no Instagram.</span></label>
+  </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
     <button type="button" data-pv-escolha="nao" style="padding:8px 14px;border-radius:8px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer">Recusar</button>
+    <button type="button" data-pv-escolha="escolher" aria-expanded="false" aria-controls="pv-cookies-opcoes" style="padding:8px 14px;border-radius:8px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer">Escolher</button>
     <button type="button" data-pv-escolha="sim" style="padding:8px 14px;border-radius:8px;border:0;background:#00c853;color:#0b192c;font-weight:700;cursor:pointer">Aceitar</button>
   </div>
 </div>
 <script>
 (function () {
   var PIXEL = '1514052090555698';
-  var CHAVE = 'pv_cookies';
+  /* ID de medição do GA4 (G-...). Vazio = o Google Analytics não carrega. */
+  var GA = '';
+  var CHAVE = 'pv_cookies2';
+  var CHAVE_ANTIGA = 'pv_cookies';
   var faixa = document.getElementById('pv-cookies');
-  var carregado = false;
+  var opcoes = document.getElementById('pv-cookies-opcoes');
+  var ckMed = document.getElementById('pv-ck-medicao');
+  var ckPub = document.getElementById('pv-ck-publicidade');
+  var btnEscolher = faixa.querySelector('[data-pv-escolha="escolher"]');
+  var btnAceitar = faixa.querySelector('[data-pv-escolha="sim"]');
+  var pixelCarregado = false, gaCarregado = false;
+  var atual = { medicao: false, publicidade: false };
 
-  function ler() { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } }
-  function gravar(v) { try { localStorage.setItem(CHAVE, v); } catch (e) {} }
+  function lerChave(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ler() {
+    var v = lerChave(CHAVE);
+    if (!v) return null;
+    try { var o = JSON.parse(v); return { medicao: o.medicao === true, publicidade: o.publicidade === true }; }
+    catch (e) { return null; }
+  }
+  function gravar(o) { try { localStorage.setItem(CHAVE, JSON.stringify(o)); localStorage.removeItem(CHAVE_ANTIGA); } catch (e) {} }
 
   function carregarPixel() {
-    if (carregado) return;
-    carregado = true;
+    if (pixelCarregado) { if (window.fbq) fbq('consent', 'grant'); return; }
+    pixelCarregado = true;
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
     n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -958,35 +982,91 @@ p{margin:0}
     fbq('track', 'PageView');
   }
 
-  function aplicar(v) {
-    faixa.hidden = true;
-    if (v === 'sim') carregarPixel();
-    else if (carregado && window.fbq) fbq('consent', 'revoke');
+  function carregarGA() {
+    if (!/^G-[A-Z0-9]{4,}$/.test(GA)) return;
+    window['ga-disable-' + GA] = false;
+    if (gaCarregado) return;
+    gaCarregado = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    /* Só medição: sem sinais do Google para anúncios nem personalização. */
+    gtag('config', GA, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    var t = document.createElement('script');
+    t.async = true;
+    t.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA);
+    document.head.appendChild(t);
+  }
+
+  function desligarGA() {
+    if (GA) window['ga-disable-' + GA] = true;
+    /* Apaga os cookies do GA (_ga e _ga_*) no domínio do site. */
+    var nomes = document.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); })
+      .filter(function (n) { return n === '_ga' || n.indexOf('_ga_') === 0; });
+    var dom = location.hostname.replace(/^www\./, '');
+    nomes.forEach(function (n) {
+      ['', '; domain=' + dom, '; domain=.' + dom].forEach(function (d) {
+        document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+      });
+    });
+  }
+
+  function aplicar(o) {
+    atual = o;
+    if (o.medicao) carregarGA(); else if (gaCarregado) desligarGA();
+    if (o.publicidade) carregarPixel(); else if (pixelCarregado && window.fbq) fbq('consent', 'revoke');
+  }
+
+  function mostrarOpcoes(sim) {
+    opcoes.hidden = !sim;
+    btnEscolher.setAttribute('aria-expanded', sim ? 'true' : 'false');
+    btnEscolher.hidden = sim;
+    btnAceitar.textContent = sim ? 'Salvar escolha' : 'Aceitar';
+    btnAceitar.setAttribute('data-pv-modo', sim ? 'salvar' : 'todos');
+  }
+
+  function abrirFaixa() {
+    ckMed.checked = atual.medicao;
+    ckPub.checked = atual.publicidade;
+    mostrarOpcoes(false);
+    faixa.hidden = false;
   }
 
   faixa.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-pv-escolha]');
     if (!b) return;
     var v = b.getAttribute('data-pv-escolha');
-    gravar(v);
-    aplicar(v);
+    if (v === 'escolher') { mostrarOpcoes(true); ckMed.focus(); return; }
+    var o;
+    if (v === 'nao') o = { medicao: false, publicidade: false };
+    else if (b.getAttribute('data-pv-modo') === 'salvar') o = { medicao: ckMed.checked, publicidade: ckPub.checked };
+    else o = { medicao: true, publicidade: true };
+    gravar(o);
+    faixa.hidden = true;
+    aplicar(o);
   });
 
   document.addEventListener('click', function (ev) {
-    if (ev.target.closest('[data-pv-cookies]')) { ev.preventDefault(); faixa.hidden = false; return; }
-    if (!carregado || !window.fbq) return;
+    if (ev.target.closest('[data-pv-cookies]')) { ev.preventDefault(); abrirFaixa(); return; }
     var a = ev.target.closest('a[href]');
     if (!a) return;
     var href = a.getAttribute('href') || '';
-    if (href.indexOf('assinar=1') !== -1) fbq('track', 'InitiateCheckout');
-    else if (href.indexOf('conta=1') !== -1) fbq('track', 'Lead');
+    var assinar = href.indexOf('assinar=1') !== -1, conta = !assinar && href.indexOf('conta=1') !== -1;
+    if (!assinar && !conta) return;
+    if (pixelCarregado && atual.publicidade && window.fbq) fbq('track', assinar ? 'InitiateCheckout' : 'Lead');
+    if (gaCarregado && atual.medicao && window.gtag) gtag('event', assinar ? 'begin_checkout' : 'generate_lead');
   }, true);
 
-  var atual = ler();
-  if (atual === 'sim' || atual === 'nao') aplicar(atual); else faixa.hidden = false;
+  var salvo = ler();
+  if (salvo) { aplicar(salvo); }
+  else {
+    /* Faixa antiga (só Meta): mantém a escolha da Meta até a pessoa responder a faixa nova. */
+    if (lerChave(CHAVE_ANTIGA) === 'sim') aplicar({ medicao: false, publicidade: true });
+    abrirFaixa();
+  }
 })();
 </script>
-<noscript><!-- Sem JavaScript não há consentimento registrado: o Pixel não carrega. --></noscript>
+<noscript><!-- Sem JavaScript não há consentimento registrado: nem o Google Analytics nem o Pixel carregam. --></noscript>
 <script>
 /* v1.4.8: o vídeo do topo toca UMA vez e para no último quadro. Quem pede menos movimento ou economia de dados vê só o último quadro, parado. */
 (function () {
